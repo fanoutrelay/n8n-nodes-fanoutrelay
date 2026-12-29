@@ -14,7 +14,7 @@ The first publish of a new npm package cannot use Trusted Publishing. The npm ac
 2. From the repository root, after tests pass:
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 npm test
 npm publish --access public
 ```
@@ -53,6 +53,10 @@ After `n8n-nodes-fanoutrelay` is on npm:
 5. Submit the package in the n8n Creator Portal.
 
 The n8n linter currently requires `author.email` in `package.json`. This repository leaves that field empty because public package metadata must not contain email addresses. Add a reachable author email only if you decide that n8n verification needs it.
+
+The lint script runs the default n8n ESLint checks and disables only the requirement for an author email. The default ESLint configuration and n8n strict mode remain unchanged.
+
+Install with npm ci --ignore-scripts to skip compiling native dependencies, such as isolated-vm, that are not needed to build, lint, or test this node.
 
 ## Checklist
 

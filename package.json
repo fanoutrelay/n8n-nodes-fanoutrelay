@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "n8n community node for the FanoutRelay webhook router, audit logs API, and HTML-to-PDF API.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "author": {
     "name": "FanoutRelay",
     "url": "https://fanoutrelay.com"
@@ -24,7 +27,7 @@
   "scripts": {
     "build": "n8n-node build",
     "dev": "n8n-node dev",
-    "lint": "n8n-node lint",
+    "lint": "eslint . --rule '{\"@n8n/community-nodes/valid-author\":\"off\"}'",
     "lint:fix": "n8n-node lint --fix",
     "test": "npm run build && node --test test/*.test.mjs",
     "prepublishOnly": "n8n-node prerelease"
