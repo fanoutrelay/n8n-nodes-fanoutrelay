@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FanoutRelay">
+  <title>FanoutRelay</title>
+  <g transform="translate(46 52.5) translate(-315 -301)">
+    <path fill="#3dd68c" d="M315 301H625L555 371H393L394 429H529L461 496L393 497V628L315 707Z"/>
+    <path fill="#3dd68c" d="M549 429H649L735 516L650 603H568L670 708H570L467 603L549 519L636 517Z"/>
+    <path fill="#2fbf7c" d="M549 519L735 516L650 603H568L670 708H570L467 603Z"/>
+  </g>
+</svg>

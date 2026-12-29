@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-fanoutrelay",
+  "version": "0.1.0",
+  "description": "n8n community node for the FanoutRelay webhook router, audit logs API, and HTML-to-PDF API.",
+  "license": "MIT",
+  "author": {
+    "name": "FanoutRelay",
+    "url": "https://fanoutrelay.com"
+  },
+  "homepage": "https://fanoutrelay.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fanoutrelay/n8n-nodes-fanoutrelay.git"
+  },
+  "bugs": {
+    "url": "https://fanoutrelay.com/contact"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "fanoutrelay",
+    "webhooks"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/FanoutRelayApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/FanoutRelay/FanoutRelay.node.js",
+      "dist/nodes/FanoutRelay/FanoutRelayTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.4",
+    "@types/node": "^22.10.2",
+    "eslint": "9.39.4",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
