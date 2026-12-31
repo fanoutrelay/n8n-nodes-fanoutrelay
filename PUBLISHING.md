@@ -21,6 +21,10 @@ npm publish --access public
 
 3. Confirm the package exists at https://www.npmjs.com/package/n8n-nodes-fanoutrelay
 
+Publishing automatically runs the build, lint and tests through `prepublishOnly`. A plain `npm publish` works without setting additional environment variables.
+
+The first local publish does not generate provenance. Later releases from GitHub Actions generate provenance because the workflow passes `--provenance`.
+
 ## Configure npm Trusted Publishing
 
 After the first publish, open the package on npmjs.com:
@@ -40,7 +44,7 @@ git tag v0.1.1
 git push origin v0.1.1
 ```
 
-The `.github/workflows/publish.yml` workflow requests an OIDC token (`id-token: write`) and runs `npm publish --provenance --access public`.
+The `.github/workflows/publish.yml` workflow requests an OIDC token (`id-token: write`) and runs `npm publish --provenance --access public`. The workflow uses Node 24, which includes npm 11.5.1 or later as required for Trusted Publishing (OIDC).
 
 ## n8n verification
 

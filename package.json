@@ -30,7 +30,7 @@
     "lint": "eslint . --rule '{\"@n8n/community-nodes/valid-author\":\"off\"}'",
     "lint:fix": "n8n-node lint --fix",
     "test": "npm run build && node --test test/*.test.mjs",
-    "prepublishOnly": "n8n-node prerelease"
+    "prepublishOnly": "npm run build && npm run lint && npm test"
   },
   "files": [
     "dist"
@@ -56,7 +56,6 @@
     "n8n-workflow": "*"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }
